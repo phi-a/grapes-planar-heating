@@ -65,27 +65,41 @@ Each mission starts from its published entry state. No parameter is tuned.
 
 ![Model minus flight with Monte Carlo spread](docs/figures/validation.png)
 
-Peak deceleration lands 1.2–3.3% below flight on all three missions, a small
-consistent bias. Late-entry altitude is within the input-uncertainty spread
-for all three. Heating was never measured in flight. Against published
-estimates the model is within 20% for Pathfinder and Huygens, and 30% below
-Stardust's pre-flight design value (Details).
+Model minus flight for (a) peak deceleration and (b) altitude late in entry:
+drogue deploy for Stardust, parachute deploy for Pathfinder, the last
+measured entry record for Huygens. Dot: nominal run. Bar: central 95% of 400
+runs with entry angle, entry speed, drag coefficient and density perturbed
+(σ = 0.05°, 0.1%, 2%, 5%).
+
+Peak deceleration is 1.2–3.3% below flight on all three missions, a small
+consistent bias. Late-entry altitude falls within the spread for all three.
+Heating was not measured in flight. Against published estimates the model is
+within 20% for Pathfinder and Huygens, and 30% below Stardust's pre-flight
+design value (Details).
 
 ## Radiative Heating Fraction
 
-On each probe's real trajectory and nose:
+![Convective and radiative peak heating for each mission](docs/figures/three_worlds.png)
 
-![Convective vs radiative peak heating at three worlds](docs/figures/three_worlds.png)
+Peak stagnation heat flux on each mission's flown trajectory and nose radius.
+Hatched: convective. Gray: radiative. Titan's whisker is the older CN
+radiation model.
 
-Huygens, the slowest entry, has the largest radiative share. Part of that is
-size: its nose is more than five times Stardust's. At the same 1.25 m nose,
+The radiative share is 15% at Earth, 4% at Mars and 47–61% at Titan.
+Huygens' nose is more than five times Stardust's. At the same 1.25 m nose,
 Earth on Stardust's trajectory reaches 47% and Mars 8%, so Titan at 6 km/s
 matches Earth at 12.9 km/s. Titan's nitrogen–methane atmosphere forms CN
 behind the shock, and CN radiates strongly.
 
 ## Radiation–Convection Crossover
 
-![Design map over entry speed and nose radius](docs/figures/design_map.png)
+![Crossover nose radius over entry speed](docs/figures/design_map.png)
+
+Solid: nose radius where peak radiative and convective heating are equal;
+radiative is larger on the shaded side. Dashed: nose radius with the least
+total peak heating. Each box spans the radiative fit's stated range, with the
+mission's entry angle and capsule held fixed apart from nose radius. Circles:
+flown capsules. Titan has data at Huygens' size and speed only.
 
 | | Radiation = convection at |
 |---|---|
@@ -93,26 +107,29 @@ behind the shock, and CN radiates strongly.
 | Mars, 7 → 9 km/s | 18 m → 5.5 m |
 | Titan, 6 km/s | Huygens' own 1.25 m |
 
-## How blunt should the nose be?
+## Optimal Nose Radius
 
 ![Peak heating against nose radius](docs/figures/nose_trade.png)
 
-Blunt until radiative heating matches convective heating, then stop. A
-blunter nose lowers convective heating and raises radiative heating, so total
-peak heating is lowest close to the nose radius where the two are equal.
+Peak stagnation heat flux against nose radius on Stardust's and Pathfinder's
+trajectories, with mass and drag area held fixed. Dashed: convective.
+Dotted: radiative, gray outside the fit's stated range. Solid: total.
+Vertical line: flown nose radius.
+
+A blunter nose lowers convective heating and raises radiative heating, so
+total peak heating is lowest close to the nose radius where the two are
+equal.
 
 - **Earth, on Stardust's entry:** about 1.7 m, with 32% less peak heating
-  than the 0.23 m it flew. At 16 km/s the answer drops below 0.5 m.
+  than the 0.23 m it flew. At 16 km/s the optimum drops below 0.5 m.
 - **Mars:** as blunt as the aeroshell allows. The crossover is 5–18 m,
   larger than any flown, so convection sets the design.
 - **Titan:** about Huygens' own 1.25 m, which already sits at the crossover.
 
-Trajectory, mass and drag area are held fixed; only the nose radius changes.
-
 ## Details
 
 <details>
-<summary>Heating against published estimates</summary>
+<summary>Published Heating Estimates</summary>
 
 | Mission | grapes, peak | Published |
 |---|---|---|
@@ -124,13 +141,47 @@ Trajectory, mass and drag area are held fixed; only the nose radius changes.
 </details>
 
 <details>
-<summary>Entry profiles and corridor maps</summary>
+<summary>Entry Profiles</summary>
 
-![Stardust entry](docs/figures/stardust_entry.png)
-![Pathfinder entry](docs/figures/pathfinder_entry.png)
-![Huygens entry](docs/figures/huygens_entry.png)
+Each profile shows (a) altitude against airspeed, (b) stagnation heat flux
+and (c) deceleration. Line styles as above.
+
+![Stardust entry profile](docs/figures/stardust_entry.png)
+
+Stardust at Earth, 12.9 km/s and −8.2°. Circles: flight altitude at drogue
+deploy and flight peak deceleration. Gray dashed: 1200 W/cm² and 40 g design
+limits.
+
+![Pathfinder entry profile](docs/figures/pathfinder_entry.png)
+
+Mars Pathfinder, 7.26 km/s and −14.1°. Circles: approximate flight altitude
+at parachute deploy and the reported 16 g peak.
+
+![Huygens entry profile](docs/figures/huygens_entry.png)
+
+Huygens at Titan, 6.03 km/s and −65.5°. Circles in (a) and (c): last record
+of the measured entry profile and the flight peak, read from a published
+plot. Markers in (b): NASA design-study points; triangles convective,
+circles and squares radiative with the newer and older CN models. Radiative
+lines cover only the speed range of those points.
+
+</details>
+
+<details>
+<summary>Entry Corridors</summary>
+
+Peak stagnation heat flux over inertial entry speed and flight-path angle,
+with each capsule fixed. Above the top curve the capsule skips back out.
+Circle: the flown entry.
+
 ![Stardust entry corridor](docs/figures/stardust_corridor.png)
-![Pathfinder heating map](docs/figures/pathfinder_corridor.png)
+
+Stardust. Dashed: design limits. Below the 40 g curve deceleration exceeds
+the limit; right of the 1200 W/cm² curve heating does.
+
+![Pathfinder entry corridor](docs/figures/pathfinder_corridor.png)
+
+Mars Pathfinder.
 
 </details>
 
